@@ -17,4 +17,4 @@ Plans were written against commit `e84a3d5`.
    transition-duration override only after affected motion has explicit
    reduced-motion handling.
 
-All three plans are implemented and verified locally; deployment is pending.
+All three plans are implemented, verified, and deployed in commit `d5ddd96`.
