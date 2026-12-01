@@ -37,9 +37,9 @@ export const defaultSettings: SiteSettings = {
 };
 
 export const defaultAdmin: AdminProfile = {
-  name: "Clinic Administrator",
-  role: "Administrator",
-  bio: "Managing operations to ensure quality care for our community.",
+  name: "",
+  role: "",
+  bio: "",
   image: "",
 };
 

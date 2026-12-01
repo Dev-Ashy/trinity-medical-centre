@@ -94,15 +94,18 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-4 text-sm text-white/70">
             <li>
               <span className="block text-white">Clinic address</span>
-              <span>To be confirmed by TMC administration</span>
+              <a
+                href={site.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white"
+              >
+                {site.address}
+              </a>
             </li>
             <li>
               <span className="block text-white">Operating hours</span>
-              <span>Pending clinic confirmation</span>
-            </li>
-            <li>
-              <span className="block text-white">Telephone triage</span>
-              <span>Available around the clock via the main line</span>
+              <span>Call the clinic to confirm before visiting</span>
             </li>
           </ul>
         </div>

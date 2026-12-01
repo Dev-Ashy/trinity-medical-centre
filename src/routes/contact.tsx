@@ -8,7 +8,11 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact & Location | Trinity Medical Centre" },
-      { name: "description", content: "Contact Trinity Medical Centre by phone or WhatsApp. Address and hours pending clinic confirmation." },
+      {
+        name: "description",
+        content:
+          "Contact Trinity Medical Centre by phone or WhatsApp, or find us at Plot 407, General Hospital Road, Kuje, Abuja.",
+      },
     ],
   }),
   component: Contact,
@@ -21,38 +25,76 @@ function Contact() {
         title="Contact & Location"
         subtitle="Get in touch with our team."
         image={tmcPhotos.entrance}
-        imageAlt="Contact"
+        imageAlt="Trinity Medical Centre exterior"
       />
       <div className="container-tmc py-16 grid gap-10 lg:grid-cols-2">
         <div>
           <h2 className="font-heading text-2xl font-bold text-navy">Reach Us</h2>
           <div className="mt-6 space-y-4">
-            <a href={site.phoneHref} className="flex items-center gap-3 rounded-xl border border-border p-4 hover:bg-muted">
+            <a
+              href={site.phoneHref}
+              className="flex items-center gap-3 rounded-xl border border-border p-4 hover:bg-muted"
+            >
               <Phone className="size-5 text-royal" /> <span>Call {site.phone}</span>
             </a>
-            <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-border p-4 hover:bg-muted">
-              <MessageCircle className="size-5 text-royal" /> <span>WhatsApp {site.whatsappDisplay}</span>
+            <a
+              href={site.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 rounded-xl border border-border p-4 hover:bg-muted"
+            >
+              <MessageCircle className="size-5 text-royal" />{" "}
+              <span>WhatsApp {site.whatsappDisplay}</span>
             </a>
-            <div className="flex items-center gap-3 rounded-xl border border-border p-4">
+            <a
+              href={site.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 rounded-xl border border-border p-4 hover:bg-muted"
+            >
               <MapPin className="size-5 text-royal" />
-              <span>Street address to be confirmed by TMC administration</span>
-            </div>
+              <span>
+                {site.address} <span className="text-royal underline">Open map</span>
+              </span>
+            </a>
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
-            Operating hours are pending clinic confirmation. Telephone triage is available around the clock via the main line.
+            Please call the clinic to confirm current opening hours before visiting.
           </p>
         </div>
         <div className="rounded-2xl border border-border bg-muted p-6">
-          <h3 className="font-semibold text-navy">Send a message</h3>
-          <p className="mt-2 text-sm text-muted-foreground">No secure backend is configured. For urgent matters, please call or WhatsApp directly.</p>
-          <form className="mt-4 space-y-3" onSubmit={(e) => e.preventDefault()}>
-            <input placeholder="Name" className="w-full rounded-lg border border-input bg-background px-3 py-2" />
-            <input placeholder="Phone" className="w-full rounded-lg border border-input bg-background px-3 py-2" />
-            <textarea placeholder="Message" rows={4} className="w-full rounded-lg border border-input bg-background px-3 py-2" />
-            <button disabled className="rounded-full bg-muted px-4 py-2 text-sm font-medium text-muted-foreground" title="Contact form disabled – no backend">Send (disabled)</button>
-          </form>
+          <h3 className="font-semibold text-navy">Talk to the clinic</h3>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Call or WhatsApp us for directions, opening hours, service availability, or appointment
+            questions.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a
+              href={site.phoneHref}
+              className="inline-flex items-center gap-2 rounded-full bg-navy px-4 py-2.5 text-sm font-semibold text-white"
+            >
+              <Phone className="size-4" aria-hidden="true" /> Call the clinic
+            </a>
+            <a
+              href={site.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-2.5 text-sm font-semibold text-navy"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
+            </a>
+          </div>
         </div>
       </div>
+      <section className="container-tmc pb-16" aria-label="Map showing Trinity Medical Centre">
+        <iframe
+          title="Map showing Trinity Medical Centre in Kuje, Abuja"
+          src={`https://www.google.com/maps?q=${encodeURIComponent(site.address)}&output=embed`}
+          className="h-80 w-full rounded-2xl border-0"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      </section>
     </div>
   );
 }

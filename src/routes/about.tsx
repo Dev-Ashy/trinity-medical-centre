@@ -15,7 +15,7 @@ function About() {
   const reduce = useReducedMotion();
 
   // Use curated unique images for about page
-  const aboutImages = facilityImages.slice(0, 6);
+  const aboutImages = facilityImages;
 
   return (
     <div>
@@ -35,19 +35,31 @@ function About() {
             <div>
               <h3 className="font-heading text-[1.5rem] font-medium text-ink">Our Mission</h3>
               <p className="mt-4 text-[1.05rem] leading-relaxed text-ink/80">
-                Trinity Medical Centre exists to deliver accessible, affordable, and reliable healthcare
-                to individuals and families. We believe that quality medical care should not be a privilege
-                reserved for a few — it should be a standard available to all.
+                Trinity Medical Centre exists to deliver accessible, affordable, and reliable
+                healthcare to individuals and families. We believe that quality medical care should
+                not be a privilege reserved for a few — it should be a standard available to all.
               </p>
             </div>
             <div>
               <h3 className="font-heading text-[1.5rem] font-medium text-ink">Our Values</h3>
               <ul className="mt-4 space-y-4" role="list">
                 {[
-                  { title: "Compassion", desc: "Caring for each patient with dignity, empathy, and respect." },
-                  { title: "Excellence", desc: "Evidence-based practice, continuous improvement, and clinical rigour." },
-                  { title: "Accessibility", desc: "Timely access, clear information, and no hidden barriers to care." },
-                  { title: "Integrity", desc: "Transparent communication, honest pricing, and accountable decisions." },
+                  {
+                    title: "Compassion",
+                    desc: "Caring for each patient with dignity, empathy, and respect.",
+                  },
+                  {
+                    title: "Excellence",
+                    desc: "Evidence-based practice, continuous improvement, and clinical rigour.",
+                  },
+                  {
+                    title: "Accessibility",
+                    desc: "Timely access, clear information, and no hidden barriers to care.",
+                  },
+                  {
+                    title: "Integrity",
+                    desc: "Transparent communication, honest pricing, and accountable decisions.",
+                  },
                 ].map((v, i) => (
                   <motion.li
                     key={v.title}
@@ -96,7 +108,7 @@ function About() {
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <picture>
-                      <source srcSet={img.srcWebp} type="image/webp" />
+                      {img.srcWebp && <source srcSet={img.srcWebp} type="image/webp" />}
                       <img
                         src={img.src}
                         alt={img.alt}
@@ -111,10 +123,15 @@ function About() {
                         {img.category}
                       </span>
                     </div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true" />
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                      aria-hidden="true"
+                    />
                   </div>
                   <figcaption className="p-4">
-                    <h4 className="font-medium text-ink group-hover:text-tmc-gold transition-colors">{img.caption}</h4>
+                    <h4 className="font-medium text-ink group-hover:text-tmc-gold transition-colors">
+                      {img.caption}
+                    </h4>
                   </figcaption>
                 </motion.article>
               ))}

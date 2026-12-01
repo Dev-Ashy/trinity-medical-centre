@@ -4,17 +4,24 @@ import { describe, expect, it } from "vitest";
 import { DoctorsPage } from "@/components/site/doctors-page";
 
 describe("doctors page", () => {
-  it("shows photo-ready sections without inventing team profiles", () => {
+  it("explains that verified team profiles are not available yet and offers direct contact", () => {
     render(<DoctorsPage />);
 
     expect(
       screen.getByRole("heading", { name: "The people who care for you" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Doctors and clinicians" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Our wider care team" })).toBeInTheDocument();
     expect(
-      screen.getByText(/send each photo, include the person's name and role/i),
+      screen.getByText(
+        /staff names, roles, and qualifications will be published here once confirmed/i,
+      ),
     ).toBeInTheDocument();
-    expect(screen.queryByText("Team profile pending")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Call the clinic" })).toHaveAttribute(
+      "href",
+      "tel:09169067009",
+    );
+    expect(screen.getByRole("link", { name: "Ask on WhatsApp" })).toHaveAttribute(
+      "href",
+      "https://wa.me/2348186124468",
+    );
   });
 });

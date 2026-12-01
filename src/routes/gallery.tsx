@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useRef, useState } from "react";
 import { PageHero } from "@/components/site/page-hero";
 import { SectionHeading } from "@/components/site/section-heading";
 import { facilityImages } from "@/data/images";
@@ -9,7 +10,10 @@ export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
       { title: "Facility Gallery | Trinity Medical Centre" },
-      { name: "description", content: "Photographs of the rooms and facilities at Trinity Medical Centre." },
+      {
+        name: "description",
+        content: "Photographs of the rooms and facilities at Trinity Medical Centre.",
+      },
     ],
   }),
   component: Gallery,
@@ -17,9 +21,13 @@ export const Route = createFileRoute("/gallery")({
 
 function Gallery() {
   const reduce = useReducedMotion();
+  const [activeCategory, setActiveCategory] = useState("All");
 
-  // Curated gallery images - 16 unique, representative images
-  const galleryImages = facilityImages;
+  const categories = ["All", ...new Set(facilityImages.map((image) => image.category))];
+  const galleryImages =
+    activeCategory === "All"
+      ? facilityImages
+      : facilityImages.filter((image) => image.category === activeCategory);
 
   return (
     <div>
@@ -33,7 +41,7 @@ function Gallery() {
           <SectionHeading
             label="Our facilities"
             title="A look inside the centre."
-            description="From the welcome desk to the operating theatre, see the environments where our team cares for patients every day."
+            description="A selection of real spaces at Trinity Medical Centre."
           />
 
           {/* Category filter */}
@@ -45,12 +53,14 @@ function Gallery() {
             role="group"
             aria-label="Filter by category"
           >
-            {["All", "Patient Areas", "Clinical Spaces", "Diagnostics", "Surgical", "Inpatient", "Specialist", "Emergency", "Support Services", "Exterior"].map((cat) => (
+            {categories.map((cat) => (
               <button
                 key={cat}
                 type="button"
+                aria-pressed={activeCategory === cat}
+                onClick={() => setActiveCategory(cat)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
-                  cat === "All"
+                  activeCategory === cat
                     ? "bg-ink text-white shadow-[0_4px_16px_-8px_rgba(21,17,31,0.4)]"
                     : "bg-white text-ink/70 border border-line hover:border-tmc-gold hover:text-tmc-gold hover:bg-mist"
                 }`}
@@ -85,7 +95,11 @@ function Gallery() {
             transition={{ duration: 0.6, ease: easeOut, delay: reduce ? 0 : 0.3 }}
           >
             <p className="text-ink/60 max-w-2xl mx-auto">
-              Want to see more? Visit us in person or <a href="/contact" className="text-tmc-gold underline hover:text-tmc-gold/80">contact our team</a> to arrange a tour.
+              Want to see more? Visit us in person or{" "}
+              <a href="/contact" className="text-tmc-gold underline hover:text-tmc-gold/80">
+                contact our team
+              </a>{" "}
+              to arrange a tour.
             </p>
           </motion.div>
         </div>
@@ -101,12 +115,17 @@ interface GalleryCardProps {
 }
 
 function GalleryCard({ img, index, reduce }: GalleryCardProps) {
-  const { scrollYProgress } = useScroll({ target: window, offset: ["start end", "end start"] });
+  const cardRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end start"],
+  });
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
   const opacity = useTransform(scrollYProgress, [0, 0.3, 1], [0, 1, 1]);
 
   return (
     <motion.article
+      ref={cardRef}
       variants={{
         hidden: { opacity: 0, y: 40, scale: 0.98 },
         show: {
@@ -124,7 +143,7 @@ function GalleryCard({ img, index, reduce }: GalleryCardProps) {
       <div className="relative overflow-hidden rounded-xl bg-ink/5">
         {/* Image with WebP source */}
         <picture>
-          <source srcSet={img.srcWebp} type="image/webp" />
+          {img.srcWebp && <source srcSet={img.srcWebp} type="image/webp" />}
           <motion.img
             src={img.src}
             alt={img.alt}
@@ -132,8 +151,7 @@ function GalleryCard({ img, index, reduce }: GalleryCardProps) {
             height={img.height}
             loading="lazy"
             className="h-64 w-full object-cover transition-transform duration-[800ms] ease-out group-hover:scale-[1.06]"
-            style={{ willChange: "transform" }}
-            style={reduce ? undefined : { y, opacity }}
+            style={reduce ? undefined : { y, opacity, willChange: "transform, opacity" }}
           />
         </picture>
 
@@ -145,7 +163,10 @@ function GalleryCard({ img, index, reduce }: GalleryCardProps) {
         </div>
 
         {/* Gradient overlay for depth */}
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true" />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+          aria-hidden="true"
+        />
 
         {/* Hover action */}
         <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0">
@@ -154,7 +175,17 @@ function GalleryCard({ img, index, reduce }: GalleryCardProps) {
             className="p-2 rounded-full bg-white/95 backdrop-blur-sm text-ink shadow-lg hover:bg-white hover:shadow-xl transition-all duration-200"
             aria-label={`View ${img.caption} details`}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </button>

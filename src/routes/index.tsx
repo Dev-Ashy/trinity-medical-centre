@@ -45,14 +45,12 @@ const points = [
 function Home() {
   const reduce = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
-  const [galleryImgs, setGalleryImgs] = useState<any[]>(facilityImages.slice(0, 8));
+  const [galleryImgs, setGalleryImgs] = useState(facilityImages);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   // Deterministic hero images (first 8 facility images) - no random for SSR hydration
-  const heroImgs = useRef(
-    facilityImages.slice(0, 8).map((img) => img.src)
-  ).current;
+  const heroImgs = useRef(facilityImages.map((img) => img.src)).current;
 
   // Auto-advance slideshow
   useEffect(() => {
@@ -390,16 +388,16 @@ function Home() {
               >
                 <figure className="overflow-hidden rounded-sm">
                   <img
-                    src={facilityImages[2].src}
-                    alt={facilityImages[2].alt}
+                    src={facilityImages[1].src}
+                    alt={facilityImages[1].alt}
                     className="h-40 w-full object-cover"
                     loading="lazy"
                   />
                 </figure>
                 <figure className="overflow-hidden rounded-sm">
                   <img
-                    src={facilityImages[3].src}
-                    alt={facilityImages[3].alt}
+                    src={facilityImages[2].src}
+                    alt={facilityImages[2].alt}
                     className="h-40 w-full object-cover"
                     loading="lazy"
                   />
@@ -442,8 +440,7 @@ function Home() {
             whileInView="show"
             viewport={viewportOnce}
           >
-            {/* Show 8 curated images on homepage */}
-            {facilityImages.slice(0, 8).map((img, i) => (
+            {facilityImages.map((img) => (
               <motion.article
                 key={img.src}
                 variants={cascadeItem}
@@ -454,7 +451,7 @@ function Home() {
               >
                 <div className="relative overflow-hidden rounded-xl bg-ink/5 aspect-[4/3]">
                   <picture>
-                    <source srcSet={img.srcWebp} type="image/webp" />
+                    {img.srcWebp && <source srcSet={img.srcWebp} type="image/webp" />}
                     <img
                       src={img.src}
                       alt={img.alt}

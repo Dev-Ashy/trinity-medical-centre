@@ -1,4 +1,5 @@
 import { PageHero } from "@/components/site/page-hero";
+import { site } from "@/data/site";
 
 export function DoctorsPage() {
   return (
@@ -14,38 +15,32 @@ export function DoctorsPage() {
             <p className="label-caps text-tmc-gold">Our team</p>
             <h2 className="mt-4 text-ink">Care starts with the people who listen.</h2>
             <p className="mt-5 max-w-[60ch] text-muted-foreground">
-              We are preparing introductions to the people who make each visit count. When you send
-              each photo, include the person&apos;s name and role; biographies and qualifications
-              can be added if you provide them.
+              We are preparing verified introductions to the doctors and care team. Until then,
+              contact the clinic directly to ask about the team and who is available.
             </p>
           </div>
 
-          <div className="mt-12 divide-y divide-ink/10 border-y border-ink/10">
-            <article className="grid gap-4 py-8 md:grid-cols-12 md:gap-10">
-              <h3 className="text-ink md:col-span-4">Doctors and clinicians</h3>
-              <div className="md:col-span-8">
-                <p className="max-w-[58ch] text-muted-foreground">
-                  Verified profiles and photographs will appear here once the clinic has confirmed
-                  the team details.
-                </p>
-                <p role="status" className="mt-4 text-sm font-medium text-royal">
-                  Doctor profiles are being prepared.
-                </p>
-              </div>
-            </article>
-
-            <article className="grid gap-4 py-8 md:grid-cols-12 md:gap-10">
-              <h3 className="text-ink md:col-span-4">Our wider care team</h3>
-              <div className="md:col-span-8">
-                <p className="max-w-[58ch] text-muted-foreground">
-                  This space is ready to introduce the people who welcome, guide, and support
-                  patients throughout their visit.
-                </p>
-                <p role="status" className="mt-4 text-sm font-medium text-royal">
-                  Team photographs and details will be added when they are ready.
-                </p>
-              </div>
-            </article>
+          <div className="mt-12 border-y border-ink/10 py-8">
+            <p role="status" className="max-w-[58ch] text-muted-foreground">
+              Staff names, roles, and qualifications will be published here once confirmed by the
+              clinic. We will not display unverified profiles.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href={site.phoneHref}
+                className="inline-flex min-h-11 items-center rounded-full bg-navy px-5 text-sm font-semibold text-white"
+              >
+                Call the clinic
+              </a>
+              <a
+                href={site.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center rounded-full border border-ink/20 px-5 text-sm font-semibold text-ink"
+              >
+                Ask on WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </section>

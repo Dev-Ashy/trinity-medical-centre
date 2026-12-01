@@ -11,7 +11,7 @@ export function LeadershipProfile() {
     setAdmin(getAdmin());
   }, []);
 
-  if (!admin || !admin.name) return null;
+  if (!admin?.name.trim()) return null;
 
   return (
     <section className="bg-paper py-20 sm:py-24">

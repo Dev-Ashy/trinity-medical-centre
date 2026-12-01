@@ -6,7 +6,9 @@ export const site = {
   phoneHref: "tel:09169067009",
   whatsappDisplay: "08186124468",
   whatsappUrl: "https://wa.me/2348186124468",
-  address: null as string | null, // [Clinic address — to be confirmed by TMC]
+  address: "Plot 407, General Hospital Road, Kuje, Abuja",
+  mapUrl:
+    "https://www.google.com/maps/search/?api=1&query=Plot+407%2C+General+Hospital+Road%2C+Kuje%2C+Abuja",
   credit: "© 2026 Devashy Limited",
   tagline: "Accessible. Affordable. Reliable.",
 };
