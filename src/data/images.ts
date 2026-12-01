@@ -10,18 +10,18 @@ type FacilityImage = {
 
 export const facilityImages = [
   {
-    src: "/images/tmc-inpatient-ward.jpeg",
-    caption: "Reception & Welcome",
-    alt: "Reception desk and patient check-in counter at Trinity Medical Centre.",
+    src: "/images/tmc-operating-theatre.jpg",
+    caption: "Reception & Waiting Area",
+    alt: "Reception desk and patient seating at Trinity Medical Centre.",
     category: "Patient Areas",
     width: 1200,
     height: 1600,
   },
   {
-    src: "/images/tmc-operating-theatre.jpg",
-    caption: "Reception & Waiting Area",
-    alt: "Patient seating beside the reception counter.",
-    category: "Patient Areas",
+    src: "/images/tmc-inpatient-ward.jpeg",
+    caption: "Inpatient Ward",
+    alt: "Patient beds and visitor chairs in the inpatient ward.",
+    category: "Inpatient",
     width: 1200,
     height: 1600,
   },
@@ -67,7 +67,7 @@ export const tmcPhotos = {
 
 export const stock = {
   medication: "/images/tmc-room-2.jpg",
-  receptionDesk: "/images/tmc-inpatient-ward.jpeg",
+  receptionDesk: "/images/tmc-operating-theatre.jpg",
   womanPortrait: "/images/tmc-room-1.jpg",
   surgeryTheatre: "/images/tmc-operating-theatre.jpg",
   newborn: "/images/tmc-maternity-ward.jpg",

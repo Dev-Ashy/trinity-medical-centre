@@ -44,11 +44,15 @@ export function SiteHeader() {
       }`}
     >
       <div
-        className={`container-tmc flex items-center justify-between gap-6 transition-[height] duration-300 ${
+        className={`container-tmc flex items-center justify-between gap-2 transition-[height] duration-300 sm:gap-6 ${
           scrolled ? "h-[64px]" : "h-[82px]"
         }`}
       >
-        <Link to="/" className="flex items-center gap-3 shrink-0" aria-label="Trinity Medical Centre home">
+        <Link
+          to="/"
+          className="flex items-center gap-3 shrink-0 text-white"
+          aria-label="Trinity Medical Centre home"
+        >
           <img src="/images/tmc-mark.svg" alt="" className="h-10 w-10" />
           <span className="flex flex-col leading-none">
             <span className="font-heading text-[1.25rem] font-semibold tracking-[-0.01em] text-white">Trinity</span>
@@ -79,7 +83,10 @@ export function SiteHeader() {
             <Phone className="size-3.5" aria-hidden="true" />
             {site.phone}
           </a>
-          <motion.div whileHover={reduce ? undefined : { scale: 1.03 }} whileTap={reduce ? undefined : { scale: 0.98 }}>
+          <motion.div
+            whileHover={reduce ? undefined : { scale: 1.03 }}
+            whileTap={reduce ? undefined : { scale: 0.96 }}
+          >
             <Link
               to="/book-appointment"
               className="inline-flex items-center gap-2 rounded-sm bg-tmc-red px-4 py-2.5 text-[0.82rem] font-semibold text-white shadow-[0_8px_24px_-14px_rgba(179,22,58,0.9)] transition-colors hover:bg-[#9d1333]"
@@ -90,14 +97,37 @@ export function SiteHeader() {
           </motion.div>
         </div>
 
+        <div className="flex items-center gap-1 md:hidden">
+          <a
+            href={site.phoneHref}
+            aria-label={`Call ${site.phone}`}
+            title={`Call ${site.phone}`}
+            className="inline-flex size-10 items-center justify-center rounded-sm text-white transition-colors hover:bg-white/10"
+          >
+            <Phone className="size-5" aria-hidden="true" />
+          </a>
+          <Link
+            to="/book-appointment"
+            aria-label="Book an appointment"
+            title="Book an appointment"
+            className="inline-flex size-10 items-center justify-center rounded-sm bg-tmc-red text-white transition-colors hover:bg-[#9d1333]"
+          >
+            <CalendarCheck className="size-5" aria-hidden="true" />
+          </Link>
+        </div>
+
         <button
           type="button"
-          className="rounded-sm p-2 text-white transition-colors hover:bg-white/10 xl:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-sm text-white transition-colors hover:bg-white/10 xl:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          {open ? (
+            <X className="size-5" aria-hidden="true" />
+          ) : (
+            <Menu className="size-5" aria-hidden="true" />
+          )}
         </button>
       </div>
 
@@ -111,7 +141,10 @@ export function SiteHeader() {
             transition={{ duration: 0.32, ease: easeOut }}
             className="overflow-hidden border-t border-white/10 bg-ink xl:hidden"
           >
-            <nav aria-label="Mobile" className="container-tmc flex flex-col py-4">
+            <nav
+              aria-label="Mobile"
+              className="container-tmc flex max-h-[calc(100dvh-5.125rem)] flex-col overflow-y-auto overscroll-contain py-4"
+            >
               {links.map((l, i) => (
                 <motion.div
                   key={l.to}

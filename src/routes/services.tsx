@@ -63,10 +63,10 @@ function Services() {
                 <motion.article key={s.slug} variants={cascadeItem} className="h-full">
                   <Link
                     to={s.path}
-                    className="group relative flex h-full flex-col gap-6 rounded-xl border border-line bg-white p-6 transition-all duration-400 hover:-translate-y-1.5 hover:border-tmc-gold/60 hover:shadow-[0_32px_64px_-40px_rgba(21,17,31,0.4)]"
+                    className="group relative flex h-full flex-col gap-6 rounded-xl border border-line bg-white p-6 transition-[translate,scale,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:hover:-translate-y-1.5 motion-safe:active:scale-[0.96] hover:border-tmc-gold/60 hover:shadow-[0_32px_64px_-40px_rgba(21,17,31,0.4)]"
                   >
                     <div className="flex items-center gap-4">
-                      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-mist flex items-center justify-center text-tmc-gold group-hover:bg-tmc-gold group-hover:text-white transition-all duration-300">
+                      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-mist flex items-center justify-center text-tmc-gold group-hover:bg-tmc-gold group-hover:text-white transition-[background-color,color] duration-150">
                         <Icon className="size-6" aria-hidden="true" />
                       </div>
                       <h3 className="font-heading text-[1.3rem] font-medium leading-snug text-ink">{s.navTitle}</h3>
@@ -75,7 +75,7 @@ function Services() {
 
                     <div className="flex items-center gap-2 pt-2 border-t border-ink/10">
                       <span className="h-px w-8 bg-tmc-gold" aria-hidden="true" />
-                      <span className="label-caps text-[9px] text-ink/50">
+                      <span className="label-caps text-xs text-ink/50">
                         {s.provisional ? "Provisional — pending confirmation" : "Available now"}
                       </span>
                       <ArrowUpRight

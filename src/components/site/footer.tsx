@@ -51,7 +51,11 @@ export function SiteFooter() {
 
       <div className="container-tmc grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Link to="/" className="flex items-center gap-3" aria-label="Trinity Medical Centre home">
+          <Link
+            to="/"
+            className="flex items-center gap-3 text-white"
+            aria-label="Trinity Medical Centre home"
+          >
             <img src="/images/tmc-mark.svg" alt="" className="h-9 w-9" />
             <span className="flex flex-col leading-none">
               <span className="font-heading text-[1.2rem] font-medium text-white">Trinity</span>

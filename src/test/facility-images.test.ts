@@ -8,6 +8,14 @@ describe("facility images", () => {
   it("uses the distinct local facility photos with descriptive captions", () => {
     expect(facilityImages).toHaveLength(6);
     expect(new Set(facilityImages.map((image) => image.src)).size).toBe(facilityImages.length);
+    expect(facilityImages[0]).toMatchObject({
+      src: "/images/tmc-operating-theatre.jpg",
+      caption: "Reception & Waiting Area",
+    });
+    expect(facilityImages[1]).toMatchObject({
+      src: "/images/tmc-inpatient-ward.jpeg",
+      caption: "Inpatient Ward",
+    });
 
     for (const image of facilityImages) {
       expect(image.src).toMatch(/^\/images\/tmc-.+\.(?:jpg|jpeg)$/);

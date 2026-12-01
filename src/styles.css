@@ -104,6 +104,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-block-start: 5.125rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -141,7 +142,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid currentColor;
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -254,11 +255,6 @@
   24% { opacity: 1; }
   29% { opacity: 0; }
   100% { opacity: 0; transform: scale(1.1); }
-}
-
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {

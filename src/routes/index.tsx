@@ -27,6 +27,22 @@ export const Route = createFileRoute("/")({
 
 const headline = ["Care that is", "accessible, affordable", "and reliable."];
 
+const serviceChipGroup = {
+  hidden: {},
+  show: {
+    transition: { delayChildren: 0.02, staggerChildren: 0.05 },
+  },
+};
+
+const serviceChipItem = {
+  hidden: { opacity: 0, y: 8 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.3, ease: easeOut },
+  },
+};
+
 const points = [
   {
     title: "One team, one roof",
@@ -60,24 +76,6 @@ function Home() {
     }, 6000);
     return () => clearInterval(interval);
   }, [reduce, isPaused, heroImgs.length]);
-
-  // Keyboard navigation for slideshow
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") {
-        setCurrentSlide((prev) => (prev - 1 + heroImgs.length) % heroImgs.length);
-        setIsPaused(true);
-      } else if (e.key === "ArrowRight") {
-        setCurrentSlide((prev) => (prev + 1) % heroImgs.length);
-        setIsPaused(true);
-      } else if (e.key === " " || e.key === "Space") {
-        e.preventDefault();
-        setIsPaused((p) => !p);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [heroImgs.length]);
 
   useEffect(() => {
     const items = getGalleryItems();
@@ -116,7 +114,6 @@ function Home() {
                 duration: 1.2,
                 ease: [0.25, 0.46, 0.45, 0.94],
               }}
-              style={{ willChange: "opacity, transform" }}
             />
           ))}
           {/* Strong scrim for text readability - never raw text on image */}
@@ -167,7 +164,10 @@ function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: easeOut, delay: reduce ? 0 : 0.68 }}
           >
-            <motion.div whileHover={reduce ? undefined : { scale: 1.02 }} whileTap={reduce ? undefined : { scale: 0.98 }}>
+            <motion.div
+              whileHover={reduce ? undefined : { scale: 1.02 }}
+              whileTap={reduce ? undefined : { scale: 0.96 }}
+            >
               <Link
                 to="/book-appointment"
                 className="inline-flex items-center gap-2 rounded-sm bg-tmc-red px-7 py-3.5 text-sm font-semibold text-white shadow-[0_16px_40px_-20px_rgba(179,22,58,1)]"
@@ -187,22 +187,32 @@ function Home() {
         </div>
 
         {/* Slideshow controls */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 md:flex-row md:gap-6">
+        <div className="absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-3 md:flex-row md:gap-6">
           {/* Slide indicators */}
-          <div className="flex items-center gap-2" role="tablist" aria-label="Slide navigation">
+          <div
+            className="flex items-center gap-1"
+            role="group"
+            aria-label="Choose a facility photo"
+          >
             {heroImgs.map((_, i) => (
               <button
                 key={i}
-                role="tab"
-                aria-selected={i === currentSlide}
-                aria-label={`Go to slide ${i + 1}`}
-                onClick={() => { setCurrentSlide(i); setIsPaused(true); }}
-                className={`relative h-2 w-px rounded-full transition-all duration-500 ${
-                  i === currentSlide
-                    ? "bg-tmc-gold w-8"
-                    : "bg-white/30 hover:bg-white/50"
-                }`}
-              />
+                type="button"
+                aria-pressed={i === currentSlide}
+                aria-label={`Show facility photo ${i + 1}`}
+                onClick={() => {
+                  setCurrentSlide(i);
+                  setIsPaused(true);
+                }}
+                className="grid size-8 shrink-0 place-items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tmc-gold"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`block h-1 rounded-full transition-[width,background-color] duration-150 ${
+                    i === currentSlide ? "w-6 bg-tmc-gold" : "w-2 bg-white/40"
+                  }`}
+                />
+              </button>
             ))}
           </div>
 
@@ -236,21 +246,26 @@ function Home() {
         </motion.div>
       </section>
 
-      {/* ── Service ticker ─────────────────────────────────────── */}
-      <div className="overflow-hidden border-y border-ink/10 bg-paper py-3.5">
-        <div className="flex w-max animate-[ticker_38s_linear_infinite] items-center gap-10 whitespace-nowrap">
-          {[0, 1].map((pass) => (
-            <div key={pass} className="flex items-center gap-10" aria-hidden={pass === 1}>
-              {services.map((s) => (
-                <span key={s.slug} className="flex items-center gap-10 text-[0.8rem] font-medium text-ink/55">
-                  {s.navTitle}
-                  <span className="h-1 w-1 rounded-full bg-tmc-gold" aria-hidden="true" />
-                </span>
-              ))}
-            </div>
+      <section className="border-y border-ink/10 bg-paper" aria-label="Browse medical services">
+        <motion.ul
+          className="container-tmc flex flex-wrap items-center justify-center gap-2 py-4"
+          variants={serviceChipGroup}
+          initial={reduce ? "show" : "hidden"}
+          whileInView="show"
+          viewport={viewportOnce}
+        >
+          {services.map((service) => (
+            <motion.li key={service.slug} variants={serviceChipItem}>
+              <Link
+                to={service.path}
+                className="inline-flex min-h-8 items-center rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-ink/70 transition-colors hover:border-tmc-gold hover:text-ink"
+              >
+                {service.navTitle}
+              </Link>
+            </motion.li>
           ))}
-        </div>
-      </div>
+        </motion.ul>
+      </section>
 
       {/* ── Introduction ───────────────────────────────────────── */}
       <section className="bg-paper py-20 sm:py-24">
@@ -329,7 +344,7 @@ function Home() {
                     <p className="mt-3 text-[0.9rem] leading-relaxed text-white/60">{s.short}</p>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="label-caps text-[9px] text-tmc-gold/80">
+                    <span className="label-caps text-xs text-tmc-gold/80">
                       {s.provisional ? "Provisional" : "Available"}
                     </span>
                     <ArrowUpRight

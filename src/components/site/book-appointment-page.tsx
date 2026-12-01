@@ -24,7 +24,7 @@ export function BookAppointmentPage() {
         title="Book an Appointment"
         subtitle="Send a request. We will contact you to confirm availability."
         image={stock.receptionDesk}
-        imageAlt="Reception"
+        imageAlt="Reception and waiting area at Trinity Medical Centre"
       />
       <div className="container-tmc py-16 max-w-2xl">
         {!whatsAppHref ? (
