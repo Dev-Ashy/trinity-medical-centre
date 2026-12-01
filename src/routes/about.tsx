@@ -115,7 +115,7 @@ function About() {
                         width={img.width}
                         height={img.height}
                         loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-[800ms] ease-out group-hover:scale-[1.05]"
+                        className="h-full w-full object-cover transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.03]"
                       />
                     </picture>
                     <div className="absolute top-3 left-3">
@@ -124,7 +124,7 @@ function About() {
                       </span>
                     </div>
                     <div
-                      className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                      className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
                       aria-hidden="true"
                     />
                   </div>

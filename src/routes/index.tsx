@@ -108,11 +108,11 @@ function Home() {
               initial={false}
               animate={{
                 opacity: i === currentSlide ? 1 : 0,
-                scale: i === currentSlide ? 1 : 1.02,
+                scale: reduce ? 1 : i === currentSlide ? 1 : 1.02,
               }}
               transition={{
-                duration: 1.2,
-                ease: [0.25, 0.46, 0.45, 0.94],
+                duration: reduce ? 0.2 : 1.2,
+                ease: reduce ? easeOut : [0.25, 0.46, 0.45, 0.94],
               }}
             />
           ))}
@@ -181,7 +181,7 @@ function Home() {
               className="group inline-flex items-center gap-2 rounded-sm border border-white/30 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:border-tmc-gold hover:text-tmc-gold"
             >
               Explore our services
-              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+              <ArrowRight className="size-4 transition-[translate] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           </motion.div>
         </div>
@@ -295,7 +295,7 @@ function Home() {
               >
                 Read about the centre
                 <ArrowUpRight
-                  className="size-4 text-tmc-gold transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  className="size-4 text-tmc-gold transition-[translate] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </Link>
@@ -322,7 +322,7 @@ function Home() {
               className="group inline-flex shrink-0 items-center gap-2 text-sm font-medium text-white/70 transition-colors hover:text-tmc-gold"
             >
               All services
-              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+              <ArrowRight className="size-4 transition-[translate] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>
 
@@ -348,11 +348,11 @@ function Home() {
                       {s.provisional ? "Provisional" : "Available"}
                     </span>
                     <ArrowUpRight
-                      className="size-4 text-white/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-tmc-gold"
+                      className="size-4 text-white/40 transition-[translate,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5 group-hover:text-tmc-gold"
                       aria-hidden="true"
                     />
                   </div>
-                  <span className="absolute inset-x-0 top-0 h-px scale-x-0 bg-tmc-gold transition-transform duration-500 group-hover:scale-x-100" />
+                  <span className="absolute inset-x-0 top-0 h-px scale-x-0 bg-tmc-gold transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-x-100" />
                 </Link>
               </motion.div>
             ))}
@@ -444,7 +444,7 @@ function Home() {
               className="group inline-flex shrink-0 items-center gap-2 text-sm font-medium text-ink/70 transition-colors hover:text-ink"
             >
               View full gallery
-              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+              <ArrowRight className="size-4 transition-[translate] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>
 
@@ -473,7 +473,7 @@ function Home() {
                       width={img.width}
                       height={img.height}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-[800ms] ease-out group-hover:scale-[1.06]"
+                      className="h-full w-full object-cover transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.03]"
                     />
                   </picture>
                   <div className="absolute top-3 left-3">
@@ -481,7 +481,7 @@ function Home() {
                       {img.category}
                     </span>
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]" aria-hidden="true" />
                 </div>
                 <figcaption className="mt-4 text-center">
                   <h3 className="font-heading text-[1.05rem] font-medium text-ink group-hover:text-tmc-gold transition-colors duration-200">
@@ -514,7 +514,7 @@ function Home() {
             <div className="flex flex-wrap gap-3">
               <Link
                 to="/book-appointment"
-                className="inline-flex items-center gap-2 rounded-sm bg-tmc-red px-6 py-3.5 text-sm font-semibold text-white shadow-[0_16px_40px_-20px_rgba(179,22,58,1)] transition-transform hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 rounded-sm bg-tmc-red px-6 py-3.5 text-sm font-semibold text-white shadow-[0_16px_40px_-20px_rgba(179,22,58,1)] transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:hover:scale-[1.02]"
               >
                 <CalendarCheck className="size-4" aria-hidden="true" /> Book an appointment
               </Link>

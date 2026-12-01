@@ -70,7 +70,7 @@ export function SiteHeader() {
               activeProps={{ className: "text-white" }}
             >
               {l.label}
-              <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-tmc-gold transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-tmc-gold transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-x-100" />
             </Link>
           ))}
         </nav>

@@ -150,7 +150,7 @@ function GalleryCard({ img, index, reduce }: GalleryCardProps) {
             width={img.width}
             height={img.height}
             loading="lazy"
-            className="h-64 w-full object-cover transition-transform duration-[800ms] ease-out group-hover:scale-[1.06]"
+            className="h-64 w-full object-cover transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.03]"
             style={reduce ? undefined : { y, opacity, willChange: "transform, opacity" }}
           />
         </picture>
@@ -164,15 +164,15 @@ function GalleryCard({ img, index, reduce }: GalleryCardProps) {
 
         {/* Gradient overlay for depth */}
         <div
-          className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+          className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
           aria-hidden="true"
         />
 
         {/* Hover action */}
-        <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0">
+        <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-[opacity,translate] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:translate-y-2 motion-safe:group-hover:translate-y-0">
           <button
             type="button"
-            className="p-2 rounded-full bg-white/95 backdrop-blur-sm text-ink shadow-lg hover:bg-white hover:shadow-xl transition-all duration-200"
+            className="p-2 rounded-full bg-white/95 backdrop-blur-sm text-ink shadow-lg hover:bg-white hover:shadow-xl transition-[background-color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
             aria-label={`View ${img.caption} details`}
           >
             <svg
